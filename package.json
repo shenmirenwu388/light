@@ -1,0 +1,12 @@
+{
+  "name": "one-person-ai-education-content-team",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "topics": "node 脚本/生成选题库.mjs",
+    "generate": "node 脚本/生成内容包.mjs",
+    "generate:topic": "node 脚本/生成内容包.mjs --topic",
+    "daily": "node 脚本/生成每日工作包.mjs"
+  }
+}
