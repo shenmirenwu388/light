@@ -1,0 +1,7 @@
+{"skill":"career-business-dual-track","version":"0.1.0","source_book":"富爸爸系列","darwin_compatible":true,"test_cases":[
+{"id":"should-trigger-01","type":"should_trigger","prompt":"我不想辞职，但想慢慢建立自己的资产和副业。","expected_behavior":"激活并设计职业/事业双轨。","notes":"典型双轨"},
+{"id":"should-trigger-02","type":"should_trigger","prompt":"咨询业务一停工就没收入，怎样产品化？","expected_behavior":"激活并寻找可脱离工时的资产假设。","notes":"自雇瓶颈"},
+{"id":"should-trigger-03","type":"should_trigger","prompt":"How can I build a side business without quitting my job?","expected_behavior":"激活并设置护栏和实验。","notes":"英文触发"},
+{"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"帮我写一封辞职信。","expected_behavior":"不激活；这是写作任务。","notes":"表面相关"},
+{"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"我主要收入属于E还是S象限？","expected_behavior":"不激活；应激活 cashflow-quadrant-migration。","notes":"跨skill诱饵"},
+{"id":"edge-01","type":"edge_case","prompt":"我只想周末接单多赚一点，不需要被动收入。","expected_behavior":"不激活或说明普通兼职即可，不强行资产化。","notes":"用户目标边界"}],"minimum_pass_rate":0.8}

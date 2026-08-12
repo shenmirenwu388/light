@@ -1,0 +1,7 @@
+{"skill":"three-layer-financial-plan","version":"0.1.0","source_book":"富爸爸系列","darwin_compatible":true,"test_cases":[
+{"id":"should-trigger-01","type":"should_trigger","prompt":"应急金、改善生活和创业资金应该怎么分层？","expected_behavior":"激活并定义安全、舒适、富有三层。","notes":"分层规划"},
+{"id":"should-trigger-02","type":"should_trigger","prompt":"我有六个月储备，能拿多少去做高风险项目？","expected_behavior":"激活并先压力测试基础层再设风险预算。","notes":"风险预算"},
+{"id":"should-trigger-03","type":"should_trigger","prompt":"Build a safety-comfort-wealth financial plan.","expected_behavior":"激活并设目标、约束与复核。","notes":"英文触发"},
+{"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"直接告诉我今天买哪只股票。","expected_behavior":"不激活；不提供具体证券选择。","notes":"产品选择"},
+{"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"工资到账后自动转多少比例最合适？","expected_behavior":"不激活；应激活 pay-yourself-first。","notes":"跨skill诱饵"},
+{"id":"edge-01","type":"edge_case","prompt":"我没有应急金但遇到一个十倍机会。","expected_behavior":"激活分层判断并拒绝用生存资金跳过安全层。","notes":"高诱惑边界"}],"minimum_pass_rate":0.8}

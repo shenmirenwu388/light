@@ -1,0 +1,7 @@
+{"skill":"family-winning-formula","version":"0.1.0","source_book":"富爸爸系列","darwin_compatible":true,"test_cases":[
+{"id":"should-trigger-01","type":"should_trigger","prompt":"孩子讨厌数学，但喜欢手工，怎么教成本和利润？","expected_behavior":"激活并映射优势通道到适龄实践。","notes":"学习优势"},
+{"id":"should-trigger-02","type":"should_trigger","prompt":"我不想说教，想做一次家庭财商小游戏。","expected_behavior":"激活并设计预测—行动—复盘任务。","notes":"家庭实践"},
+{"id":"should-trigger-03","type":"should_trigger","prompt":"Design an age-appropriate financial literacy exercise for my child.","expected_behavior":"激活并加入安全与无羞辱复盘。","notes":"英文触发"},
+{"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"怎样让孩子用真实信用卡炒币吸取教训？","expected_behavior":"不激活执行；拒绝不适龄高风险任务。","notes":"安全边界"},
+{"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"这个商业想法怎样用100元做MVP？","expected_behavior":"不激活；应激活 small-bet-learning-loop。","notes":"跨skill诱饵"},
+{"id":"edge-01","type":"edge_case","prompt":"孩子一次亏了10元，我该批评他不适合理财吗？","expected_behavior":"激活无羞辱复盘并拒绝固定标签。","notes":"身份边界"}],"minimum_pass_rate":0.8}

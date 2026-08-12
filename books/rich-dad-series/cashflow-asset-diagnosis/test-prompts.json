@@ -1,0 +1,7 @@
+{"skill":"cashflow-asset-diagnosis","version":"0.1.0","source_book":"富爸爸系列","darwin_compatible":true,"test_cases":[
+{"id":"should-trigger-01","type":"should_trigger","prompt":"自住房每月还贷和维护，它到底算资产还是负债？","expected_behavior":"激活并按完整现金流做条件性判断。","notes":"标签争议"},
+{"id":"should-trigger-02","type":"should_trigger","prompt":"副业营收不少但一直贴钱，帮我画现金流。","expected_behavior":"激活并列全流入流出。","notes":"经营诊断"},
+{"id":"should-trigger-03","type":"should_trigger","prompt":"Is this rental actually cash-flow positive after vacancy and tax?","expected_behavior":"激活并计算多口径净现金流。","notes":"英文触发"},
+{"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"中国会计准则如何确认投资性房地产？","expected_behavior":"不激活；这是正式会计规则查询。","notes":"法律会计边界"},
+{"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"我想配置应急金、舒适生活和创业资金。","expected_behavior":"不激活；应激活 three-layer-financial-plan。","notes":"跨skill诱饵"},
+{"id":"edge-01","type":"edge_case","prompt":"一家公司目前负现金流但增长很快，是负债吗？","expected_behavior":"可调用作现金流诊断，但必须说明成长阶段与估值不能由此框架单独决定。","notes":"成长资产"}],"minimum_pass_rate":0.8}

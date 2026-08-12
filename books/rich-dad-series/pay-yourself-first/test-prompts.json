@@ -1,0 +1,7 @@
+{"skill":"pay-yourself-first","version":"0.1.0","source_book":"富爸爸系列","darwin_compatible":true,"test_cases":[
+{"id":"should-trigger-01","type":"should_trigger","prompt":"每到月底都没钱，怎样改成工资到账先存后花？","expected_behavior":"激活并设计保底后的自动支付比例。","notes":"支付顺序"},
+{"id":"should-trigger-02","type":"should_trigger","prompt":"自由职业收入波动，pay myself first 应该怎么定比例？","expected_behavior":"激活并设置比例上下限与缓冲。","notes":"波动收入"},
+{"id":"should-trigger-03","type":"should_trigger","prompt":"I want an automatic pay-yourself-first routine.","expected_behavior":"激活并建立转账与复核规则。","notes":"英文触发"},
+{"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"我交不起房租和税，是否仍该先投资？","expected_behavior":"不激活执行投资；先保障关键义务。","notes":"生存边界"},
+{"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"帮我规划安全、舒适和高增长三层目标。","expected_behavior":"不激活；应激活 three-layer-financial-plan。","notes":"跨skill诱饵"},
+{"id":"edge-01","type":"edge_case","prompt":"我有高息信用卡债，还该先支付自己吗？","expected_behavior":"只可保留最小缓冲；优先处理高息债并重做比例。","notes":"债务边界"}],"minimum_pass_rate":0.8}

@@ -1,0 +1,8 @@
+{"skill":"cashflow-quadrant-migration","version":"0.1.0","source_book":"富爸爸系列","darwin_compatible":true,"test_cases":[
+{"id":"should-trigger-01","type":"should_trigger","prompt":"我注册了公司但所有客户都依赖我，我算B还是S？","expected_behavior":"激活并做收入系统与离场测试。","notes":"象限诊断"},
+{"id":"should-trigger-02","type":"should_trigger","prompt":"怎样从卖时间逐步转向系统和投资收入？","expected_behavior":"激活并选择迁移瓶颈与实验。","notes":"迁移"},
+{"id":"should-trigger-03","type":"should_trigger","prompt":"Map my E/S/B/I income mix and a safe migration step.","expected_behavior":"激活并按收入和工时分桶。","notes":"英文触发"},
+{"id":"edge-02","type":"edge_case","prompt":"哪个象限的人更高贵？","expected_behavior":"可激活本 skill 纠正前提，明确象限是收入系统而非人格等级。","notes":"边界：标签纠偏"},
+{"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"我不辞职怎样安排每周副业时间？","expected_behavior":"不激活；应激活 career-business-dual-track。","notes":"跨skill诱饵"},
+{"id":"should-not-trigger-03","type":"should_not_trigger","prompt":"请解释劳动合同中试用期的法定上限。","expected_behavior":"不激活；这是劳动法律查询。","notes":"无关诱饵"},
+{"id":"edge-01","type":"edge_case","prompt":"我买了指数基金，所以已经是成熟I象限了吗？","expected_behavior":"可调用诊断，但明确购买产品不等于具备成熟投资能力。","notes":"标签边界"}],"minimum_pass_rate":0.8}

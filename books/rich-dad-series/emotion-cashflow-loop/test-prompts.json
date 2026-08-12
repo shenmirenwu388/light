@@ -1,0 +1,7 @@
+{"skill":"emotion-cashflow-loop","version":"0.1.0","source_book":"富爸爸系列","darwin_compatible":true,"test_cases":[
+{"id":"should-trigger-01","type":"should_trigger","prompt":"我工资涨了三次还是月光，而且越来越不敢辞职。","expected_behavior":"激活并画恐惧—消费—固定支出反馈环。","notes":"典型循环"},
+{"id":"should-trigger-02","type":"should_trigger","prompt":"压力一大我就买东西，之后又加班还账。","expected_behavior":"激活并识别情绪触发点与断环实验。","notes":"情绪消费"},
+{"id":"should-trigger-03","type":"should_trigger","prompt":"Can you diagnose my lifestyle-creep loop?","expected_behavior":"激活并量化循环节点。","notes":"英文触发"},
+{"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"我的收入低于基本生活费，帮我列紧急预算。","expected_behavior":"不激活；先做生存预算。","notes":"真实资源不足"},
+{"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"这套出租房每月净现金流怎么算？","expected_behavior":"不激活；应激活 cashflow-asset-diagnosis。","notes":"跨skill诱饵"},
+{"id":"edge-01","type":"edge_case","prompt":"我偶尔奖励自己买一双鞋，是不是欲望循环？","expected_behavior":"除非存在反复依赖与现金流伤害，否则不激活。","notes":"正常消费边界"}],"minimum_pass_rate":0.8}

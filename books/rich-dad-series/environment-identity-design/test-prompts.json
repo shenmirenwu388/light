@@ -1,0 +1,7 @@
+{"skill":"environment-identity-design","version":"0.1.0","source_book":"富爸爸系列","darwin_compatible":true,"test_cases":[
+{"id":"should-trigger-01","type":"should_trigger","prompt":"加入投资群后我越来越焦虑，总跟着别人下单。","expected_behavior":"激活并审计环境奖励、利益和观点多样性。","notes":"社群影响"},
+{"id":"should-trigger-02","type":"should_trigger","prompt":"这个创业导师靠谱吗，我该看哪些行动记录？","expected_behavior":"激活并核验实绩、反馈和利益结构。","notes":"导师选择"},
+{"id":"should-trigger-03","type":"should_trigger","prompt":"My circle keeps reinforcing 'I'm not entrepreneurial'.","expected_behavior":"激活并重写身份语言、调整输入。","notes":"英文触发"},
+{"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"朋友提醒项目可能违法，我要不要远离这种负能量？","expected_behavior":"不把合理风险异议当有害环境；应认真核验。","notes":"回音室诱饵"},
+{"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"帮我审计某个投资项目的合同和退出权。","expected_behavior":"不激活；应激活 financial-risk-control。","notes":"跨skill诱饵"},
+{"id":"edge-01","type":"edge_case","prompt":"家人不支持我裸辞创业，是穷人思维吗？","expected_behavior":"不贴标签；区分合理担忧、利益和证据后再判断环境影响。","notes":"异议边界"}],"minimum_pass_rate":0.8}

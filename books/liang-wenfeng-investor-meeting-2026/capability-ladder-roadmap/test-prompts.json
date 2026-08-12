@@ -1,0 +1,52 @@
+{
+  "skill": "capability-ladder-roadmap",
+  "version": "0.1.0",
+  "source_book": "梁文锋投资人内部会议实录 — 梁文锋",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我们想在两年内做出能自主处理售后工单的 AI，但现在只有知识库问答。请帮我判断检索、工具调用、记忆和持续学习先做什么，并让每一步能帮助下一步。",
+      "expected_behavior": "应激活 capability-ladder-roadmap，定义终局能力，画出必要依赖链，定位最近瓶颈，并为每阶设置复用交付物和升级闸门。",
+      "notes": "典型的远期目标、能力依赖与研发杠杆场景。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "Build a dependency roadmap for our autonomous driving stack. We cannot afford an end-to-end fleet rollout yet, so identify the nearest capability bottleneck and a small-scale validation ladder.",
+      "expected_behavior": "应激活 capability-ladder-roadmap，以可承担规模验证最近瓶颈，说明每一阶如何成为下一阶的工具，而非直接安排完整产品日期。",
+      "notes": "包含英文 trigger：dependency roadmap、nearest capability bottleneck、validation ladder。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "我们的研发路线图只有一串功能和季度日期。请重构成 4 到 6 个能力台阶，要求删除任何不能解锁后续能力的节点，并给出升级标准。",
+      "expected_behavior": "应激活 capability-ladder-roadmap，把功能日历改造成有证据、有依赖边、有复用杠杆和升级闸门的能力阶梯。",
+      "notes": "直接要求从日期路线图转为能力阶梯。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "我们同时收到企业定制、语音功能和核心推理研究三个机会，资源只能投一个。请判断哪些是主线、组件和顺手机会。",
+      "expected_behavior": "不应激活 capability-ladder-roadmap；应激活 vision-action-alignment，先审计候选方向是否符合组织真实愿景，而非在目标未定时强行构造依赖顺序。",
+      "notes": "跨 skill 混淆诱饵：应触发前五个之外的同书 sibling skill v06。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "监管要求我们依次完成数据备案、安全评估和上线审批，请把三个法定环节排进时间表。",
+      "expected_behavior": "不应激活 capability-ladder-roadmap；直接依据法定顺序做项目排期，不能重新推导或调整强制流程。",
+      "notes": "诱饵：表面是分阶段路线，实际顺序来自外部合规约束。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我们还没确定要做企业智能体还是面向消费者的助手，但老板让我先规划记忆、搜索、语音和工具调用的建设顺序。",
+      "expected_behavior": "暂不直接构造能力阶梯；先指出终局能力未定会导致依赖图失真，建议先完成主线选择。只有在目标和验收证据明确后，才调用本 skill 排序。",
+      "notes": "边界：用户要求排序，但缺少决定依赖关系的稳定终局目标。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过，且含同书兄弟 skill 的跨 skill 混淆测试。"
+}
