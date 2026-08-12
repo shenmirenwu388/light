@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>中芯国际 688981 | 2026-05-25 股票分析</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17202a;
+      --muted: #62717f;
+      --line: #dde5ea;
+      --paper: #f7fafb;
+      --panel: #ffffff;
+      --accent: #0e7c66;
+      --accent-soft: #e3f4ef;
+      --warn: #b86b00;
+      --warn-soft: #fff2d8;
+      --risk: #bd2c2c;
+      --risk-soft: #fde9e9;
+      --blue: #245d9b;
+      --blue-soft: #e6f0fb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.55;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 48px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 20px;
+      align-items: stretch;
+      padding: 28px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 36px;
+      letter-spacing: 0;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      max-width: 720px;
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .verdict {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 190px;
+      padding: 22px;
+      background: var(--warn-soft);
+      border: 1px solid #efcf91;
+      border-radius: 8px;
+    }
+
+    .verdict strong {
+      display: block;
+      font-size: 32px;
+      color: var(--warn);
+    }
+
+    .verdict span {
+      color: #805006;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0 0;
+    }
+
+    .metric {
+      padding: 14px;
+      background: #f9fbfc;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .metric label {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .metric b {
+      display: block;
+      margin-top: 4px;
+      font-size: 22px;
+    }
+
+    .section {
+      margin-top: 22px;
+      padding: 24px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 22px;
+      letter-spacing: 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .signal {
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fbfcfd;
+    }
+
+    .signal h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+
+    .signal p,
+    .signal ul {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    li + li {
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+    }
+
+    th,
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      background: #f6f9fa;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .tag.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .tag.good {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .tag.risk {
+      background: var(--risk-soft);
+      color: var(--risk);
+    }
+
+    .price-plan {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .score-item {
+      min-height: 96px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfcfd;
+    }
+
+    .score-item label {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .score-item b {
+      display: block;
+      margin-top: 6px;
+      font-size: 24px;
+    }
+
+    .score-item span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .signal-board {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .price-box {
+      min-height: 132px;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fbfcfd;
+    }
+
+    .price-box label {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .price-box b {
+      display: block;
+      margin: 8px 0;
+      font-size: 28px;
+    }
+
+    .price-box p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .news a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    .news a:hover {
+      text-decoration: underline;
+    }
+
+    .footer {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 820px) {
+      .hero,
+      .grid-2,
+      .price-plan {
+        grid-template-columns: 1fr;
+      }
+
+      .metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .score-grid,
+      .signal-board {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      h1 {
+        font-size: 30px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .page {
+        padding: 18px 12px 32px;
+      }
+
+      .hero,
+      .section {
+        padding: 18px;
+      }
+
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .score-grid,
+      .signal-board {
+        grid-template-columns: 1fr;
+      }
+
+      th,
+      td {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">2026-05-25 · A股科创板 · 688981</p>
+        <h1>中芯国际专属分析页</h1>
+        <p class="subtitle">趋势强，但短线明显过热。今日收盘 156.00 元，单日上涨 18.78%，RSI6 与 MA5 乖离率同时触发严格策略的“不追高”条件。</p>
+        <div class="metrics">
+          <div class="metric"><label>现价</label><b>156.00</b></div>
+          <div class="metric"><label>日涨跌幅</label><b>+18.78%</b></div>
+          <div class="metric"><label>综合评分</label><b>64/100</b></div>
+          <div class="metric"><label>策略信号</label><b>观望</b></div>
+        </div>
+      </div>
+      <aside class="verdict">
+        <div>
+          <span>最终结论</span>
+          <strong>不追高</strong>
+        </div>
+        <p>已有仓位可持有并移动止盈；空仓等待缩量回踩至 MA5/MA10 区间。</p>
+      </aside>
+    </section>
+
+    <section class="section">
+      <h2>公司速览</h2>
+      <div class="grid-2">
+        <div class="signal">
+          <h3><span class="tag good">基本介绍</span></h3>
+          <p>中芯国际集成电路制造有限公司是中国大陆集成电路制造业龙头之一，核心业务是 8 英寸和 12 英寸晶圆代工与技术服务，总部位于上海，在上海、北京、天津、深圳等地布局制造基地，并在美国、欧洲、日本和中国台湾设有营销或客户服务网络。</p>
+        </div>
+        <div class="signal">
+          <h3><span class="tag good">主营业务</span></h3>
+          <p>公司主要面向全球客户提供多技术节点、多工艺平台的晶圆代工服务，并配套提供设计服务与 IP 支持、光掩模制造等服务。收入核心仍来自集成电路晶圆代工，业务弹性受半导体周期、产能利用率、产品结构和先进制程需求影响较大。</p>
+        </div>
+      </div>
+      <table style="margin-top: 16px;">
+        <tbody>
+          <tr>
+            <th>上市信息</th>
+            <td>A股：上交所科创板 688981；港股：香港联交所 00981。</td>
+          </tr>
+          <tr>
+            <th>行业位置</th>
+            <td>官方口径称其为世界领先的集成电路晶圆代工企业之一，也是中国大陆集成电路制造业领导者。</td>
+          </tr>
+          <tr>
+            <th>2025 年概况</th>
+            <td>2025 年年报报道显示，公司营收、利润实现增长，并被媒体称为全球纯晶圆代工第二。</td>
+          </tr>
+          <tr>
+            <th>关注变量</th>
+            <td>产能利用率、毛利率、成熟制程价格、先进制程推进、国产替代订单和外部供应链限制。</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>评分拆解</h2>
+      <div class="score-grid">
+        <div class="score-item"><label>趋势</label><b>30</b><span>均线多头，主趋势强</span></div>
+        <div class="score-item"><label>乖离</label><b>4</b><span>短线偏离过大，扣分明显</span></div>
+        <div class="score-item"><label>量能</label><b>12</b><span>放量上涨，资金关注度高</span></div>
+        <div class="score-item"><label>MACD</label><b>10</b><span>多头运行</span></div>
+        <div class="score-item"><label>RSI</label><b>8</b><span>强势但超买</span></div>
+        <div class="score-item"><label>支撑</label><b>0</b><span>现价远离短均线</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>关键判断</h2>
+      <div class="grid-2">
+        <div class="signal">
+          <h3><span class="tag good">看多</span></h3>
+          <ul>
+            <li>均线呈强势多头排列：MA5 133.44、MA10 126.56、MA20 121.78、MA60 109.76。</li>
+            <li>MACD 多头运行，DIF 7.6486 高于 DEA 5.2295，红柱仍在扩张。</li>
+            <li>公司二季度指引偏积极，收入预计环比增长 14%-16%，毛利率 20%-22%。</li>
+          </ul>
+        </div>
+        <div class="signal">
+          <h3><span class="tag risk">风险</span></h3>
+          <ul>
+            <li>RSI6 为 84.34，已进入短线超买区域。</li>
+            <li>MA5 乖离率 +16.91%，远超 5% 追高警戒线。</li>
+            <li>今日放量急涨后，若 150 元上方承接不足，容易出现快速回撤。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>技术指标</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>维度</th>
+            <th>数值</th>
+            <th>解读</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>均线</td>
+            <td>MA5 133.44 / MA10 126.56 / MA20 121.78</td>
+            <td><span class="tag good">强势多头排列</span></td>
+          </tr>
+          <tr>
+            <td>MACD</td>
+            <td>DIF 7.6486 / DEA 5.2295 / 柱 4.8382</td>
+            <td><span class="tag good">多头运行</span></td>
+          </tr>
+          <tr>
+            <td>RSI</td>
+            <td>RSI6 84.34 / RSI12 79.06 / RSI24 72.72</td>
+            <td><span class="tag warn">短线超买</span></td>
+          </tr>
+          <tr>
+            <td>量能</td>
+            <td>量比 1.92</td>
+            <td><span class="tag good">放量上涨</span></td>
+          </tr>
+          <tr>
+            <td>乖离</td>
+            <td>MA5 +16.91% / MA10 +23.27% / MA20 +28.10%</td>
+            <td><span class="tag risk">不适合追买</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>近期走势</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>日期</th>
+            <th>收盘</th>
+            <th>涨跌幅</th>
+            <th>盘中区间</th>
+            <th>走势信号</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>2026-05-19</td><td>118.82</td><td>+1.02%</td><td>112.68 - 118.88</td><td>回踩后修复</td></tr>
+          <tr><td>2026-05-20</td><td>133.81</td><td>+12.62%</td><td>117.50 - 136.63</td><td><span class="tag good">放量突破</span></td></tr>
+          <tr><td>2026-05-21</td><td>127.22</td><td>-4.92%</td><td>127.10 - 137.63</td><td>突破后回吐</td></tr>
+          <tr><td>2026-05-22</td><td>131.33</td><td>+3.23%</td><td>126.50 - 132.18</td><td>重新转强</td></tr>
+          <tr><td>2026-05-25</td><td>156.00</td><td>+18.78%</td><td>136.00 - 157.60</td><td><span class="tag warn">加速冲高</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>当前信号</h2>
+      <div class="signal-board">
+        <div class="price-box">
+          <label>当前情况</label>
+          <b>强趋势高位</b>
+          <p>价格突破前高后快速拉升，趋势强于节奏，短线风险也同步抬高。</p>
+        </div>
+        <div class="price-box">
+          <label>买入点</label>
+          <b>133.50</b>
+          <p>等待回踩 MA5 附近且量能收缩，才是更合理的观察买点。</p>
+        </div>
+        <div class="price-box">
+          <label>第一支撑</label>
+          <b>150.00</b>
+          <p>强势股短线心理位，跌破说明冲高承接转弱。</p>
+        </div>
+        <div class="price-box">
+          <label>压力位</label>
+          <b>157.60 / 168.00</b>
+          <p>157.60 是今日高点，168.00 是惯性延伸压力观察位。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>交易计划</h2>
+      <div class="price-plan">
+        <div class="price-box">
+          <label>理想入场</label>
+          <b>133.50</b>
+          <p>接近 MA5 后缩量企稳再评估，不在急涨日追入。</p>
+        </div>
+        <div class="price-box">
+          <label>目标价</label>
+          <b>157.60 / 168.00</b>
+          <p>157.60 为今日高点，168.00 为强势延伸目标。</p>
+        </div>
+        <div class="price-box">
+          <label>止损价</label>
+          <b>126.00</b>
+          <p>接近 MA10 与近期结构支撑，跌破后趋势质量下降。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section news">
+      <h2>最新消息</h2>
+      <ul>
+        <li>公司介绍与业务范围参考：<a href="https://www.smics.com/site/company_info">中芯国际官网公司信息</a>、<a href="https://www.smics.com/site/about_summary">中芯国际官网公司简介</a>。</li>
+        <li>主营业务与晶圆代工模式参考：<a href="https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12023498&stockid=688981">2025 年年度报告摘要</a>。</li>
+        <li>2026Q1 营收 176.17 亿元，同比增长 8.1%；归母净利润 13.61 亿元，同比增长 0.4%。来源：<a href="https://www.nbd.com.cn/articles/2026-05-14/4392918.html">每日经济新闻</a></li>
+        <li>公司披露二季度指引：收入环比增长 14%-16%，毛利率 20%-22%。来源：<a href="https://www.semi.org.cn/site/semi/article/70d4b7d14e3944f4b5056c58f3e9d34c.html">SEMI</a></li>
+        <li>5月25日盘中涨幅扩大并创历史新高，市场对半导体制造链关注度升温。来源：<a href="https://www.nbd.com.cn/articles/2026-05-25/4407251.html">每日经济新闻</a></li>
+      </ul>
+    </section>
+
+    <p class="footer">数据来源：Tushare / Web 搜索。分析时间：2026-05-25 19:57 Asia/Shanghai。以上内容仅供参考，不构成投资建议；投资有风险，入市需谨慎。</p>
+  </main>
+</body>
+</html>
