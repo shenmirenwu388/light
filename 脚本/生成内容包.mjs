@@ -3,6 +3,7 @@ import path from "node:path";
 
 const root = process.cwd();
 const dataPath = path.join(root, "数据", "示例选题.json");
+const selectedTopicPath = path.join(root, "输出", "今日选中选题.json");
 const outputDir = path.join(root, "输出");
 
 function getArg(flag) {
@@ -158,9 +159,13 @@ function formatPack(topic, pack) {
 async function main() {
   const topics = JSON.parse(await fs.readFile(dataPath, "utf8"));
   const requestedTopic = getArg("--topic");
-  const selected = requestedTopic
+  const selectedByArgument = requestedTopic
     ? topics.find((topic) => topic["角度"].includes(requestedTopic) || topic["痛点"].includes(requestedTopic))
-    : topics[0];
+    : null;
+  const selectedByFile = await fs.readFile(selectedTopicPath, "utf8")
+    .then((content) => JSON.parse(content))
+    .catch(() => null);
+  const selected = selectedByArgument || selectedByFile || topics[0];
 
   if (!selected) {
     throw new Error(`No topic matched: ${requestedTopic}`);
@@ -176,6 +181,9 @@ async function main() {
   await fs.writeFile(path.join(folder, "内容形式建议.md"), buildFormatStrategy(selected));
 
   console.log(`已生成内容包：${folder}`);
+  if (selectedByFile && !selectedByArgument) {
+    console.log(`使用选中选题：${selected["编号"] || "未编号"}｜${selected["标题"] || selected["痛点"]}`);
+  }
 }
 
 main().catch((error) => {

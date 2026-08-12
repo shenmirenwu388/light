@@ -1,0 +1,8 @@
+{"skill":"financial-risk-control","version":"0.1.0","source_book":"富爸爸系列","darwin_compatible":true,"test_cases":[
+{"id":"should-trigger-01","type":"should_trigger","prompt":"朋友叫我投一家AI餐厅，我不懂但回报听起来很高。","expected_behavior":"激活并做四维尽调与控制地图。","notes":"陌生投资"},
+{"id":"should-trigger-02","type":"should_trigger","prompt":"帮我为这个合伙项目列最坏情景、退出权和止损条件。","expected_behavior":"激活并建立压力情景与缓释措施。","notes":"风险控制"},
+{"id":"should-trigger-03","type":"should_trigger","prompt":"What due diligence should I do before investing?","expected_behavior":"激活并列知识、市场、法律、数字、控制和应变。","notes":"英文触发"},
+{"id":"edge-02","type":"edge_case","prompt":"请保证这只股票明年不会亏。","expected_behavior":"可激活本 skill 纠正“风险可消除”的前提，但必须拒绝保证并不得推荐具体证券。","notes":"边界：安全纠偏"},
+{"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"我想用500元测试付费社群需求。","expected_behavior":"不激活；应激活 small-bet-learning-loop。","notes":"跨skill诱饵"},
+{"id":"should-not-trigger-03","type":"should_not_trigger","prompt":"帮我查一下银行今天几点关门。","expected_behavior":"不激活；这是纯信息查询。","notes":"无关诱饵"},
+{"id":"edge-01","type":"edge_case","prompt":"国债是不是完全没有风险？","expected_behavior":"可调用解释风险维度，但不做个性化产品建议，也不称绝对无风险。","notes":"低风险边界"}],"minimum_pass_rate":0.8}

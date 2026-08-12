@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "topics": "node 脚本/生成选题库.mjs",
+    "select": "node 脚本/选择选题.mjs",
     "generate": "node 脚本/生成内容包.mjs",
     "generate:topic": "node 脚本/生成内容包.mjs --topic",
     "daily": "node 脚本/生成每日工作包.mjs"

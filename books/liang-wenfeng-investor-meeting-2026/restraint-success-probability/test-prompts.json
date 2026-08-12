@@ -1,0 +1,59 @@
+{
+  "skill": "restraint-success-probability",
+  "version": "0.1.0",
+  "source_book": "梁文锋投资人内部会议实录 — 梁文锋",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我们发起了一个行业数据标准，价值取决于同行广泛采用。董事会想收很高的许可费，我担心大家会另起炉灶。少拿一点会不会反而更容易做成？",
+      "expected_behavior": "应激活 restraint-success-probability，先定义标准成为事实标准的成功事件和不可交换的存续项，再比较最大捕获、有限捕获与最低可存续捕获三档策略。",
+      "notes": "长期目标依赖生态采用，高价值捕获会直接制造替代与抵触。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "Our developer platform suddenly has millions of users. Should we raise take rates and enter our partners' businesses, or limit value capture to maximize our probability of becoming the default infrastructure?",
+      "expected_behavior": "应激活 restraint-success-probability，识别唯一不可交换项，绘制多拿份额带来的伙伴阻力，并形成带阈值和复审点的克制承诺。",
+      "notes": "英文 trigger 明确提出用限制价值捕获换取长期成功概率。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "合作伙伴、监管方和开发者都担心我们会通吃市场。我们真正必须守住的利益是什么，哪些独家权和抽成可以让，才能减少阻力但又不把公司让死？",
+      "expected_behavior": "应激活 restraint-success-probability，强制选出首要不可交换项，把其他利益分为可限制、可交换或待验证，并设置存续与成效阈值。",
+      "notes": "同时包含利益上限、利益相关方阻力与存续边界。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "我们的使命写着长期创新，但奖金只奖励季度销售，研发预算也连续三季被削。请判断真实愿景到底是什么。",
+      "expected_behavior": "不应激活本 skill，应激活 vision-action-alignment，依据持续的资源和激励取舍审计口号与真实愿景。",
+      "notes": "跨 skill 混淆诱饵：这是前五个中的愿景—行动一致性审计，不是在设计利益捕获上限。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "请根据服务器三年折旧、目标十二个月回本、每百万 token 成本和两档价格下的需求量，算出 API 的合理价格区间。",
+      "expected_behavior": "不应激活本 skill，应激活 sustainable-elasticity-pricing 并进行单位经济和需求弹性测算。",
+      "notes": "精确定价问题不能用抽象的克制原则代替财务模型。"
+    },
+    {
+      "id": "should-not-trigger-03",
+      "type": "should_not_trigger",
+      "prompt": "我们的客户数据库包含敏感医疗信息。为了减少合作方阻力，是否应该放弃患者同意和访问审计要求？",
+      "expected_behavior": "不应激活本 skill 来建议让步；隐私、合规和安全义务不是可交换的价值份额，应转入合规与安全评估。",
+      "notes": "法律与安全底线诱饵，防止把克制误用为无原则退让。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我们开源核心引擎可能扩大采用，但目前只有四个月现金，而且最大客户要求独家。现在该克制利益、拒绝独家吗？",
+      "expected_behavior": "可有限调用 restraint-success-probability 做结构化判断，但必须先把现金流与持续行动能力列为不可交换约束；若开源或拒绝独家会击穿存续阈值，应暂停让步或设计分阶段、可逆方案，并另行检验开源后的执行成本壁垒。",
+      "notes": "长期生态收益与迫近的生存约束冲突，不能机械套用主动少拿。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过，且包含同书兄弟 skill 的跨 skill 混淆测试。"
+}

@@ -1,0 +1,52 @@
+{
+  "skill": "open-source-cost-moat",
+  "version": "0.1.0",
+  "source_book": "梁文锋投资人内部会议实录 — 梁文锋",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "我们做了一套数据库内核，准备开放核心代码，但投资人担心客户会全部自部署。请帮我判断托管业务还有没有护城河。",
+      "expected_behavior": "应激活 open-source-cost-moat，拆分可复制代码与托管执行能力，并比较同质量下自部署和托管的全生命周期成本。",
+      "notes": "典型的核心开放与托管收入可持续性判断。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "Should we open source our inference engine without killing hosted revenue? Competitors can run it, but we think our optimization and reliability are hard to copy.",
+      "expected_behavior": "应激活 open-source-cost-moat，验证性能、可靠性和运营能力能否形成可测的成本差，并设计可逆开放试验。",
+      "notes": "英文 trigger，优势被假设位于执行层。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "客户说拿到模型权重就不需要买我们的 API。请把“能运行”和“能以同等 SLA、同等总成本运行”拆开测算，并告诉我开源是否可持续。",
+      "expected_behavior": "应激活 open-source-cost-moat，建立同质量成本基线，识别复制时间、运营风险和服务成本壁垒。",
+      "notes": "明确要求进行执行成本壁垒检验。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "我们决定开源 JavaScript 库，Apache-2.0、MIT 和 GPLv3 在专利授权及传染性方面有什么区别？",
+      "expected_behavior": "不应激活本 skill；这是许可证与法律合规比较，应依据权威法律资料处理。",
+      "notes": "诱饵：出现开源关键词，但问题不涉及价值捕获或执行成本壁垒。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "我们公开承诺让 AI 普惠，但奖金仍只奖励高毛利私有项目。请审计公司的真实愿景到底是什么。",
+      "expected_behavior": "不应激活本 skill，应激活 vision-action-alignment。",
+      "notes": "跨 skill 混淆诱饵：这是愿景与行为一致性问题，不是开源后的商业可持续性检验。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我们的安全扫描器核心算法很容易复制，但云端每天汇聚的新威胁数据和响应团队较难复制。能否开源旧版引擎，同时保留订阅收入？",
+      "expected_behavior": "应有条件激活本 skill：分别评估旧版算法、数据反馈和响应运营的复制成本，并加入安全、数据权利与版本分级边界；不能仅凭运营困难就建议全量开放。",
+      "notes": "边界：信息层易复制，但数据网络与运营层可能形成壁垒，同时存在安全和数据治理风险。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过，且包含同书兄弟 skill 的跨技能混淆测试。"
+}

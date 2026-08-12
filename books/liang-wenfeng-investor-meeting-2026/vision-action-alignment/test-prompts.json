@@ -1,0 +1,52 @@
+{
+  "skill": "vision-action-alignment",
+  "version": "0.1.0",
+  "source_book": "《梁文锋投资人内部会议实录》 — 梁文锋",
+  "darwin_compatible": true,
+  "test_cases": [
+    {
+      "id": "should-trigger-01",
+      "type": "should_trigger",
+      "prompt": "公司墙上写着“长期创新优先”，但奖金只看季度营收，研发预算也连续两年被销售拿走。请帮我判断我们的真实愿景是什么。",
+      "expected_behavior": "应激活 vision-action-alignment，把宣称改写为可证伪承诺，审计预算、激励等高代价行为，并给出一致性判断。",
+      "notes": "典型的口号、资源分配与激励错位。"
+    },
+    {
+      "id": "should-trigger-02",
+      "type": "should_trigger",
+      "prompt": "董事会准备发布“客户安全第一”的新使命。在公开之前，请用过去两年的事故处置、产品排期和高管时间投入做一次 vision-action alignment audit。",
+      "expected_behavior": "应激活 vision-action-alignment，建立跨周期证据账本，区分支持、冲突和证据不足，并提出最小修正。",
+      "notes": "含英文触发词，且要求用可观察行为验证使命。"
+    },
+    {
+      "id": "should-trigger-03",
+      "type": "should_trigger",
+      "prompt": "我们总说重视员工成长，但培训预算第一个被砍，管理者也因短期交付获得晋升。别看价值观手册，从行动反推我们到底在优化什么。",
+      "expected_behavior": "应激活 vision-action-alignment，从预算、晋升和管理时间反推真实优化目标，并定位制度错位。",
+      "notes": "用户明确要求从行动推断 revealed priorities。"
+    },
+    {
+      "id": "should-not-trigger-01",
+      "type": "should_not_trigger",
+      "prompt": "请把“让科技温暖每一个人”改写成三版更有感染力、适合官网首页的公司愿景。",
+      "expected_behavior": "不应激活本 skill，因为这是文案创作，没有要求用行为证据审计愿景。",
+      "notes": "诱饵：主题是愿景，但任务只是品牌文案。"
+    },
+    {
+      "id": "should-not-trigger-02",
+      "type": "should_not_trigger",
+      "prompt": "我们想开放核心模型代码，但担心别人复制后托管服务就卖不动。请拆分可复制信息与部署、性能、集成和运营优势，判断护城河在哪里。",
+      "expected_behavior": "不应激活本 skill，应激活 open-source-cost-moat。",
+      "notes": "跨 skill 混淆诱饵：该问题专门检验开源后的执行成本壁垒。"
+    },
+    {
+      "id": "edge-01",
+      "type": "edge_case",
+      "prompt": "我们说普惠，所以想把 API 再降价 30%；但目前价格是否妨碍使用还没有数据。应该先判断使命一致性，还是直接给出新价格？",
+      "expected_behavior": "可调用本 skill，但仅审计“普惠”承诺应产生哪些行为证据并指出当前证据不足；不直接计算价格。若用户继续要求定价，应转交 sustainability-elasticity-pricing。",
+      "notes": "边界：定价既可作为愿景证据，又有独立的存续与需求弹性决策问题。"
+    }
+  ],
+  "minimum_pass_rate": 0.8,
+  "notes": "至少 3 条 should_trigger + 2 条 should_not_trigger + 1 条 edge_case。全部 should_not_trigger 必须通过（诱饵容错为 0），且其中至少 1 条是同书兄弟 skill 的场景（跨 skill 混淆测试）。"
+}

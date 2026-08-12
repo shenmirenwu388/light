@@ -1,0 +1,7 @@
+{"skill":"small-bet-learning-loop","version":"0.1.0","source_book":"富爸爸系列","darwin_compatible":true,"test_cases":[
+{"id":"should-trigger-01","type":"should_trigger","prompt":"想做付费社群，但不确定需求，能先小规模验证吗？","expected_behavior":"激活并定义假设、MVP、指标和判停。","notes":"需求实验"},
+{"id":"should-trigger-02","type":"should_trigger","prompt":"我总觉得还没学够，不敢开始第一个小项目。","expected_behavior":"激活并设计可承受的真实反馈实验。","notes":"学习行动"},
+{"id":"should-trigger-03","type":"should_trigger","prompt":"Design a small-bet MVP with a $100 loss limit.","expected_behavior":"激活并设置护栏和复盘。","notes":"英文触发"},
+{"id":"should-not-trigger-01","type":"should_not_trigger","prompt":"我想少量试吃一种可能严重过敏的食物。","expected_behavior":"不激活；高伤害试验不适用。","notes":"安全诱饵"},
+{"id":"should-not-trigger-02","type":"should_not_trigger","prompt":"我想判断这个项目有哪些法律和退出风险。","expected_behavior":"不激活；应激活 financial-risk-control。","notes":"跨skill诱饵"},
+{"id":"edge-01","type":"edge_case","prompt":"发一份问卷算不算验证需求？","expected_behavior":"可调用，但指出问卷弱于付费、使用等真实行为。","notes":"证据强度"}],"minimum_pass_rate":0.8}
